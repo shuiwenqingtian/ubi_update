@@ -1,0 +1,18 @@
+# Makefile for UBI upgrade example
+CXX = g++
+CXXFLAGS = -std=c++11 -Wall -Wextra -O2
+TARGET = ubi_upgrade_example
+SOURCE = ubi_upgrade_example.cpp
+
+all: $(TARGET)
+
+$(TARGET): $(SOURCE)
+	$(CXX) $(CXXFLAGS) -o $@ $<
+
+clean:
+	rm -f $(TARGET)
+
+install: $(TARGET)
+	install -m 755 $(TARGET) /usr/local/bin/
+
+.PHONY: all clean install
